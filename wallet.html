@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f6">
+    <meta name="description" content="Connect a supported browser wallet securely.">
+    <title>Wallet access - General Support</title>
+    <link rel="stylesheet" href="wallet.css">
+    <script src="wallet.js" defer></script>
+</head>
+<body>
+    <header class="wallet-header">
+        <a class="wallet-brand" href="index.html">
+            <span class="wallet-brand-mark">GS</span>
+            <span>Wallet Support</span>
+        </a>
+        <nav aria-label="Wallet page navigation">
+            <a href="solutions.html">Support topics</a>
+            <a class="discord-link" href="https://discord.gg/QfMVEJ2mmM" target="_blank" rel="noopener noreferrer">Discord</a>
+        </nav>
+    </header>
+
+    <main class="wallet-main">
+        <section class="support-draft" aria-labelledby="support-draft-title">
+            <div class="support-draft-intro">
+                <span class="wallet-eyebrow">WALLET SUPPORT</span>
+                <h1 id="support-draft-title">What do you need help with?</h1>
+                <p>Choose your wallet and describe the issue. We’ll log the request securely.</p>
+            </div>
+            <form id="support-draft-form">
+                <div class="field-wallet">
+                    <label for="ticket-wallet-trigger">Wallet <span>Required</span></label>
+                    <input id="ticket-wallet" name="wallet" type="hidden">
+                    <div class="wallet-picker" id="wallet-picker">
+                        <button class="wallet-picker-trigger" id="ticket-wallet-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-required="true" aria-controls="wallet-picker-menu">
+                            <img id="ticket-wallet-logo" alt="" hidden>
+                            <span id="ticket-wallet-label">Choose your wallet</span>
+                            <span class="wallet-picker-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div class="wallet-picker-menu" id="wallet-picker-menu" hidden>
+                            <label class="wallet-picker-search-label" for="wallet-picker-search">Search wallets</label>
+                            <input id="wallet-picker-search" class="wallet-picker-search" type="search" autocomplete="off" placeholder="Type a wallet name">
+                            <div id="wallet-picker-options" class="wallet-picker-options" role="listbox" aria-label="Wallet options"></div>
+                            <p id="wallet-picker-empty" class="wallet-picker-empty" role="status" hidden>No matching wallets.</p>
+                        </div>
+                    </div>
+                </div>
+                <label class="field-address">
+                    Public wallet address <span>Optional</span>
+                    <input name="address" type="text" maxlength="160" placeholder="Public address only" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field-transaction">
+                    Transaction hash or ID <span>Optional</span>
+                    <input name="transaction" type="text" maxlength="180" placeholder="Public transaction identifier" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field-issue">
+                    What happened? <span>Required</span>
+                    <textarea name="issue" rows="4" maxlength="1000" placeholder="Describe the issue and what you have tried. Do not include passwords, recovery phrases, or private keys." required></textarea>
+                </label>
+                <label class="honeypot-field" aria-hidden="true">
+                    Leave this field empty
+                    <input name="website" type="text" tabindex="-1" autocomplete="off">
+                </label>
+                <label class="consent-label">
+                    <input name="consent" type="checkbox" required>
+                    <span>I understand this information will be sent to General Support and stored in its private support spreadsheet.</span>
+                </label>
+                <div id="turnstile-widget" class="turnstile-widget" aria-label="Spam protection"></div>
+                <button id="submit-ticket" class="draft-button" type="submit">Send support request</button>
+                <p id="submit-status" role="status" aria-live="polite"></p>
+            </form>
+            <div id="ticket-preview" class="ticket-preview" hidden>
+                <label for="ticket-draft">Saved ticket summary</label>
+                <textarea id="ticket-draft" rows="8" readonly></textarea>
+                <div class="ticket-draft-actions">
+                    <button id="copy-ticket" class="draft-button" type="button">Copy draft</button>
+                    <a href="https://discord.gg/QfMVEJ2mmM" target="_blank" rel="noopener noreferrer">Open Discord to create your ticket ↗</a>
+                </div>
+                <p id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="draft-warning">Never share a recovery phrase, private key, password, or keystore file.</p>
+        </section>
+
+        <section class="wallet-card" aria-labelledby="wallet-card-title">
+            <div class="wallet-card-heading">
+                <h2 id="wallet-card-title">Connect browser wallet</h2>
+                <span class="connected-indicator" aria-hidden="true"></span>
+            </div>
+            <p class="wallet-card-copy">Optional. Connect only if you want to share your public address.</p>
+            <div id="wallet-status" class="wallet-status" role="status" aria-live="polite">Looking for compatible wallets…</div>
+            <div id="wallet-options" class="wallet-options" aria-label="Available wallets"></div>
+            <div id="wallet-empty" class="wallet-empty" hidden>
+                <strong>No wallet detected</strong>
+                <p>Install or unlock a compatible browser wallet to connect.</p>
+            </div>
+            <div id="connection-card" class="connection-card" hidden>
+                <div>
+                    <strong id="connected-name">Wallet connected</strong>
+                    <p id="connected-address"></p>
+                    <small id="connected-network"></small>
+                </div>
+                <button id="hide-address" type="button">Disconnect</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

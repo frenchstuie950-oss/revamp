@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081711">
+    <meta name="description" content="Explore AI topics, learn what to try next, and get personal help through a Discord support ticket.">
+    <title>Explore AI Support - General Support</title>
+    <link rel="stylesheet" href="revamp.css">
+</head>
+<body class="channel-page">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="General Support home">
+            <span class="brand-mark">GS</span>
+            <span>General Support</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="index.html#explore">Explore</a>
+            <a class="active" href="solutions.html">AI support</a>
+            <a href="index.html#community">Community</a>
+            <a href="wallet.html">Wallet</a>
+        </nav>
+        <a class="wallet-mobile-link" href="wallet.html">Wallet</a>
+        <a class="header-action" href="https://discord.gg/QfMVEJ2mmM" target="_blank" rel="noopener noreferrer">Open Discord</a>
+    </header>
+
+    <main class="support-main ai-explorer">
+        <section class="support-heading">
+            <div class="eyebrow"><span class="status-dot"></span> Your AI support explorer</div>
+            <h1>What are you trying to do?</h1>
+            <p>Pick a starting point to explore practical next steps. If you need a person, join our Discord and open a support ticket.</p>
+        </section>
+
+        <section class="ai-explorer-layout" id="ai-topics" aria-label="Explore AI support topics">
+            <div class="ai-topic-list" role="group" aria-label="AI support topics">
+                <button class="ai-topic is-selected" type="button" data-topic="tools" aria-pressed="true">
+                    <span class="support-icon">01</span><span><strong>Choose an AI tool</strong><small>Find a fit for your goal</small></span><b>→</b>
+                </button>
+                <button class="ai-topic" type="button" data-topic="prompts" aria-pressed="false">
+                    <span class="support-icon">02</span><span><strong>Get better results</strong><small>Make prompts more effective</small></span><b>→</b>
+                </button>
+                <button class="ai-topic" type="button" data-topic="workflow" aria-pressed="false">
+                    <span class="support-icon">03</span><span><strong>Build a workflow</strong><small>Connect steps and tools</small></span><b>→</b>
+                </button>
+                <button class="ai-topic" type="button" data-topic="creative" aria-pressed="false">
+                    <span class="support-icon">04</span><span><strong>Create with AI</strong><small>Explore image, text and ideas</small></span><b>→</b>
+                </button>
+                <button class="ai-topic" type="button" data-topic="troubleshoot" aria-pressed="false">
+                    <span class="support-icon">05</span><span><strong>Troubleshoot an issue</strong><small>Work through unexpected results</small></span><b>→</b>
+                </button>
+                <button class="ai-topic" type="button" data-topic="safety" aria-pressed="false">
+                    <span class="support-icon">06</span><span><strong>Use AI responsibly</strong><small>Privacy, accuracy and safe use</small></span><b>→</b>
+                </button>
+            </div>
+
+            <article class="ai-detail" aria-live="polite">
+                <span class="eyebrow">A PLACE TO START</span>
+                <h2 id="topic-title">Choose a tool for your task</h2>
+                <p id="topic-description">Start with what you want to accomplish, then look for tools designed for that kind of work. Compare the features you need, ease of use and privacy options.</p>
+                <div class="detail-checklist">
+                    <h3>Before you ask for help</h3>
+                    <ul id="topic-checklist">
+                        <li>Write down the task you want AI to help with.</li>
+                        <li>Note which tools you've already tried.</li>
+                        <li>Keep private or sensitive information out of prompts.</li>
+                    </ul>
+                </div>
+                <div class="ticket-cta">
+                    <div>
+                        <strong>Still stuck? Open a support ticket.</strong>
+                        <p>Join our Discord server, then follow its ticket instructions.</p>
+                    </div>
+                    <a class="primary-button" href="https://discord.gg/QfMVEJ2mmM" target="_blank" rel="noopener noreferrer">Go to Discord <span>↗</span></a>
+                </div>
+            </article>
+        </section>
+
+        <aside class="safety-note">
+            <span>Stay safe</span>
+            <p>Never share passwords, API keys, private keys or sensitive personal data in a public channel or support ticket.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <a class="brand" href="index.html"><span class="brand-mark">GS</span><span>General Support</span></a>
+        <p>Explore AI. Get support when you need it.</p>
+    </footer>
+
+    <script>
+        const aiGuides = {
+            tools: {
+                title: 'Choose a tool for your task',
+                description: 'Start with what you want to accomplish, then look for tools designed for that kind of work. Compare the features you need, ease of use and privacy options.',
+                steps: ['Write down the task you want AI to help with.', 'Note which tools you have already tried.', 'Keep private or sensitive information out of prompts.']
+            },
+            prompts: {
+                title: 'Give your prompt a clear direction',
+                description: 'A useful prompt explains the goal, the relevant context and the format you want back. Add constraints and refine the result with follow-up instructions.',
+                steps: ['State the outcome you want.', 'Include only the context the model needs.', 'Specify the format, tone or length of the response.']
+            },
+            workflow: {
+                title: 'Break a workflow into small steps',
+                description: 'Map the work from input to finished result. Try each step on its own first, then connect tools and automate only the parts that are repeatable.',
+                steps: ['Describe the starting input and desired result.', 'Identify repetitive steps and tools involved.', 'Test with non-sensitive sample data before automating.']
+            },
+            creative: {
+                title: 'Explore a creative direction',
+                description: 'Use AI to brainstorm and iterate. Give it a reference point, describe what to keep or change, and treat generated output as a draft you can shape.',
+                steps: ['Describe the idea and intended audience.', 'Include style or format preferences.', 'Review generated material for accuracy and usage rights.']
+            },
+            troubleshoot: {
+                title: 'Make an AI issue easier to solve',
+                description: 'Capture what you expected, what happened instead and the steps that reproduce it. This helps the community narrow down whether the issue is the prompt, tool or setup.',
+                steps: ['Name the tool and the task you were doing.', 'Copy the error message, removing private data.', 'List the steps that reliably reproduce the issue.']
+            },
+            safety: {
+                title: 'Keep privacy and accuracy in mind',
+                description: 'AI responses can be wrong, and some services may store submitted content. Check each tool’s privacy settings and verify important information independently.',
+                steps: ['Remove personal or confidential details before sharing.', 'Check the service’s data and retention settings.', 'Verify important claims with trusted sources.']
+            }
+        };
+
+        const topicButtons = document.querySelectorAll('.ai-topic');
+        topicButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const guide = aiGuides[button.dataset.topic];
+                if (!guide) return;
+
+                topicButtons.forEach((topic) => {
+                    const selected = topic === button;
+                    topic.classList.toggle('is-selected', selected);
+                    topic.setAttribute('aria-pressed', String(selected));
+                });
+
+                document.getElementById('topic-title').textContent = guide.title;
+                document.getElementById('topic-description').textContent = guide.description;
+                const checklist = document.getElementById('topic-checklist');
+                checklist.replaceChildren(...guide.steps.map((step) => {
+                    const item = document.createElement('li');
+                    item.textContent = step;
+                    return item;
+                }));
+            });
+        });
+    </script>
+</body>
+</html>
